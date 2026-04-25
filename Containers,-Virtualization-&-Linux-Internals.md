@@ -212,3 +212,13 @@ Think of it like this : _You have a base layer with some files and you add a new
 ---
 
 # Understanding Data with Containers
+
+* ***Ephemeral Nature & Writable Layer :*** Containers store runtime changes in a writable layer on top of read-only image layers. This data is temporary and is lost when the container is removed.
+* ***Image Layers (Read-only) :*** Container images are made of multiple read-only layers. Any changes during execution are not saved back to the image.
+* ***Data Persistence :*** To retain data beyond the container lifecycle, external storage mechanisms are required.
+* ***Volumes :*** Managed by Docker and stored outside the container. Preferred method for persistent and reliable data storage.
+* ***Bind Mounts :*** Map directories from the host machine into the container, allowing direct access to host files.
+* ***tmpfs Mounts :*** Store data in memory (RAM). Fast but temporary—data is lost when the container stops.
+* ***Data Sharing :*** Multiple containers can use the same volume to share data and communicate.
+* ***Separation of Concerns :*** Containers handle application logic, while external storage (volumes) manages data.
+* ***Backup, Portability & Performance :*** Volumes can be backed up, migrated, and generally offer better performance than container writable layers.
