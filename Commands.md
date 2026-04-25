@@ -16,6 +16,7 @@
 * ***docker rmi \<image\>*** : Remove an image
 * ***docker rmi -f \<image\>*** : Forcefully remove an image
 * ***docker build -t \<name\> .*** : Build image from Dockerfile
+* ***docker build -f <filename> -t <image-name> .*** : To build an image from a specific Dockerfile when you have several in the same folder, you use the -f (or --file) flag to tell Docker exactly which one to use
 * ***docker tag <source_image> <target_image>*** : Create a new tag (alias) for an existing image.
 * ***docker push \<image\>*** : Push image to registry (like DockerHub).
 * ***docker inspect \<image\>*** : Show detailed information about an image
