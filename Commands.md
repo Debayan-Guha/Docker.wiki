@@ -16,7 +16,7 @@
 * ***docker rmi \<image\>*** : Remove an image
 * ***docker rmi -f \<image\>*** : Forcefully remove an image
 * ***docker build -t \<name\> .*** : Build image from Dockerfile
-* ***docker tag \<image\> \<new_name\>*** : Tag/rename an image
+* ***docker tag <source_image> <target_image>*** : Create a new tag (alias) for an existing image.
 * ***docker push \<image\>*** : Push image to registry (like DockerHub).
 * ***docker inspect \<image\>*** : Show detailed information about an image
 * ***docker history \<image\>*** : Show image layer history
