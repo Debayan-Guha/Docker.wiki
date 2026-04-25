@@ -19,15 +19,71 @@ ADD https://example.com/file.tar.gz /app
 # Instructions that does not create new Layer but create metadata
 
 * ***CMD :*** It specifies the command that runs when your container starts. It is like the main program for your container. You can easily override it at runtime.
+```
+# 1. Create the Dockerfile
 
-<img width="809" height="220" alt="image" src="https://github.com/user-attachments/assets/9c6f9c5e-7e7d-478e-b58c-d518d4baea2d" />
+FROM openjdk:11
+COPY Main.java .
+RUN javac Main.java      <- # Default command to run the compiled class
+CMD ["java", "Main"]
 
+# 2. Build the Image
+docker build -t java-cmd-demo .
 
+# 3. Run Normally (Default Behavior). This executes: java Main
+docker run java-cmd-demo
+# Output: Hello from Java CMD!
 
+# 4. Override CMD at Runtime. This replaces "java Main" entirely with "ls", which just lists files
 
-* ***ENTRYPOINT :*** It specifies the command that runs when your container starts. It is like the main program for your container. You can not override it at runtime.
+docker run java-cmd-demo ls
 
-<img width="809" height="220" alt="image" src="https://github.com/user-attachments/assets/1da8a864-e923-4157-8263-74aabbdc3dc0" />
+# Output: Dockerfile Main.class Main.java
+```
+```
+# 1. Create a Dockerfile with multiple CMDs
+
+FROM openjdk:11
+CMD ["echo", "First CMD"]       <- # First CMD (Ignored)
+CMD ["echo", "Second CMD"]      <- # Second CMD (Ignored)
+CMD ["echo", "Final CMD Wins"]  <- # Last CMD (The Winner)
+
+# 2. Build the image
+docker build -t cmd-test .
+
+# 3. Run the container
+docker run cmd-test                   <- # o/p   Final CMD Wins
+
+# 4. Override CMD at Runtime.          <- # override will change the last cmd file 
+docker run cmd-test ls
+```
+
+* ***ENTRYPOINT :*** It specifies the command that runs when your container starts. It is like the main program for your container. You can not override it at runtime. When you add a value at the end of docker run, Docker does not delete the ENTRYPOINT. Instead, it appends (adds) your input to the end of the existing command.
+
+```
+# Step 1: Create the Dockerfile
+
+FROM ubuntu:20.04
+ENTRYPOINT ["echo", "Hello from ENTRYPOINT"]
+
+# Step 2: Build the Image
+docker build -t ep-demo .
+
+# Step 3: Run Normally
+docker run ep-demo                  <- # Executes: echo "Hello from ENTRYPOINT"
+
+# Output: Hello from ENTRYPOINT
+
+# Step 4: Try to Override (APPENDS)
+docker run ep-demo "New Value"             <- # Executes: echo "Hello from ENTRYPOINT" "New Value"
+
+# Output: Hello from ENTRYPOINT New Value
+
+# Step 5: Proof of Appending
+docker run ep-demo ls                <- # Even if you try to run 'ls', it just echoes the word 'ls'
+
+# Output: Hello from ENTRYPOINT ls
+```
 
 
 
