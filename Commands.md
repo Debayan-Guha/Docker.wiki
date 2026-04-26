@@ -108,7 +108,7 @@
 
 ---
 
-## 🔹 Docker Compose (Bonus - Important)
+## 🔹 Docker Compose 
 
 * ***docker-compose up*** : Start services from docker-compose.yml
 * ***docker-compose up -d*** : Run in detached mode
